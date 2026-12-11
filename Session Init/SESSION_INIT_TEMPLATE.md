@@ -3,6 +3,7 @@
 > 建议Session名称：`{PROJECT_NAME}｜{SESSION_ID}｜{TASK_ID} {TASK_NAME}`
 > 任务编号：`{TASK_ID}`  
 > 项目：`{PROJECT_ROOT}`  
+> 模型建议/实际：`{RECOMMENDED_MODEL}` / `{ACTUAL_OR_PENDING}`
 > 当前状态：`Draft`  
 > 本文件定义当前任务范围和启动方式；不自动授权修改代码、Git 或外部系统。
 
@@ -25,6 +26,8 @@
 业务目标：{GOAL}
 发起人/负责人：{OWNER}
 目标版本或里程碑：{MILESTONE}
+RoadMap位置：{ROADMAP_PATH_AND_STAGE}
+统一任务登记：{TASK_REGISTER_PATH_AND_STATE}
 当前阶段：{CURRENT_STAGE}
 当前审核门禁：{REVIEW_GATE}
 任务场景：{现场实施/联调验收/产品重构/功能开发/维护/其他}
@@ -32,6 +35,8 @@
 应分离的独立任务：{SEPARATE_TASKS_OR_NONE}
 混用例外授权：{未授权，或负责人明确授权原文/范围/来源}
 原任务暂停与返回点：{RETURN_POINT_OR_NONE}
+模型建议与理由：{RECOMMENDED_MODEL_AND_REASON}
+实际模型/路由：{ACTUAL_MODEL_ROUTE_OR_PENDING}
 ```
 
 ### 2.1 插件适配评估
@@ -39,6 +44,10 @@
 按全局初始化规范评估本任务的插件适配性。记录任务环节、已有能力、缺口、候选插件与预期收益、权限与数据范围、实际接入状态及替代方式。评估结论可为沿用现有工具。
 
 已有任务中途评估时，记录暂停范围、已完成工作、未验证项和恢复点，并补记接入决定、代表性验证结果及恢复后的原有审核与验收要求。
+
+### 2.2 任务登记同步
+
+本文件必须与RoadMap及统一任务登记交叉核对。独立任务启动、阶段变化、模型变化、审核通过、暂缓、恢复和归档时，按真实状态同步任务登记和本地Session索引。任务Init不得自建与统一台账冲突的第二套任务状态。
 
 ## 3. 当前唯一范围
 
@@ -81,6 +90,7 @@
 文档初始化时必须核对：
 
 - `docs/README.md` 是否存在并能指向当前权威文档；
+- RoadMap及统一任务登记是否存在，任务身份、阶段、依赖和状态是否一致；
 - 项目概述、术语/协议、现有架构、目标架构是否与代码一致；
 - 是否需要新建或修订“系统全链路架构与边界”和“系统全链路使用与维护”；
 - 当前任务是否已有需求、设计、修改记录、测试验收及版本记录；
@@ -129,11 +139,11 @@
 
 ## 8. Session 名称登记
 
-| 编号 | Session名称 | 状态 | Switch文档 |
-|---|---|---|---|
-| {SESSION_ID} | `{PROJECT_NAME}｜{SESSION_ID}｜{TASK_ID} {TASK_NAME}` | {真实状态} | {交接路径或尚未生成} |
+| 编号 | Session名称 | 状态 | Switch文档 | 模型建议/实际 |
+|---|---|---|---|---|
+| {SESSION_ID} | `{PROJECT_NAME}｜{SESSION_ID}｜{TASK_ID} {TASK_NAME}` | {真实状态} | {交接路径或尚未生成} | {RECOMMENDED} / {ACTUAL_OR_PENDING} |
 
-Session从项目总索引的上一编号接续，不能按每项任务重置为01。完整前后关系只在项目唯一的本地Session README登记，本表仅记录本任务关联。
+Session从项目总索引的上一编号接续，不能按每项任务重置为01。首次独立Session使用本Init；同一任务的接续Prompt写入Switch或前序归档，不重复创建首次初始化。完整前后关系只在项目唯一的本地Session README登记，本表仅记录本任务关联。模型列只记录使用事实；个人路由操作留在用户级或Git忽略本地配置。
 
 ## 9. 可直接复制的新 Session 开始 Prompt
 
@@ -146,13 +156,16 @@ Session从项目总索引的上一编号接续，不能按每项任务重置为0
 当前任务：
 {TASK_ID} / {TASK_NAME}
 
+模型建议/实际：
+{RECOMMENDED_MODEL} / {ACTUAL_OR_PENDING}
+
 首先完整阅读并严格遵守：
 1. {PROJECT_ROOT}\.codex\Session Init\CODEX_AGENT_INIT.md
 2. {THIS_FILE_ABSOLUTE_PATH}
 3. {LATEST_SESSION_SWITCH_OR_NONE}
-4. 本文件列出的README、权威规则、需求、架构、设计、测试与维护文档。
+4. 本文件列出的README、RoadMap、任务登记、权威规则、需求、架构、设计、测试与维护文档。
 
-补充本机实际适用的用户级规则、工作区及目标目录AGENTS或其他真实名称规则、技能、任务编号/登记及Git规范路径，并按顺序实际读取；记录已读取、尚待读取和未核实状态。若本Prompt用于共享模板，保留占位符；实际个人路径仅填入Git忽略的本地副本。
+补充本机实际适用的用户级规则、工作区及目标目录AGENTS或其他真实名称规则、技能、任务编号/登记及Git规范路径，并按顺序实际读取；记录已读取、尚待读取和未核实状态。模型建议与实际路由分别核对，个人Provider和路由操作不得进入共享模板。若本Prompt用于共享模板，保留占位符；实际个人路径仅填入Git忽略的本地副本。
 
 不要依赖此前聊天记录。首先只读执行：
 git status -sb

@@ -10,6 +10,7 @@
 项目根目录：{PROJECT_ROOT}
 任务编号：{TASK_ID}
 归档对象：{FILE_OR_SESSION}
+模型建议/实际：{RECOMMENDED_MODEL} / {ACTUAL_MODEL}
 原始状态：{ORIGINAL_STATUS}
 归档时间：{YYYY-MM-DD HH:mm ZONE}
 归档原因：任务完成 / 被新版本替代 / Session切换 / 范围取消 / 其他
@@ -54,6 +55,7 @@
 最终提交：{FINAL_COMMITS}
 推送/合并/发布状态：{REMOTE_RELEASE_STATUS}
 最终验证：{FINAL_VERIFICATION}
+最终模型事实：{MODEL_CONFIRMATION_BASIS_AND_UNVERIFIED_ITEMS}
 ```
 
 未执行项不得因归档而改写为通过。
@@ -95,6 +97,7 @@
 - [ ] 原始历史没有删除、压缩或改写；
 - [ ] 敏感信息、客户数据和凭据未写入归档；
 - [ ] 应用内会话归档状态由负责人另行处理。
+- [ ] 建议模型、实际模型、确认依据和未核实项已记录，且未写入个人路由秘密。
 
 ## 9. 追加修订记录
 

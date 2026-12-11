@@ -11,6 +11,8 @@
 任务编号：{TASK_ID}
 来源Session：Session {FROM_NO} / {FROM_SESSION_NAME}
 目标Session：Session {TO_NO} / {TO_SESSION_NAME}
+来源模型建议/实际：{FROM_RECOMMENDED_MODEL} / {FROM_ACTUAL_MODEL}
+目标模型建议/实际：{TO_RECOMMENDED_MODEL} / {TO_ACTUAL_OR_PENDING}
 交接时间：{YYYY-MM-DD HH:mm ZONE}
 创建人：{AUTHOR}
 ```
@@ -24,6 +26,8 @@
 5. {AUTHORITATIVE_DOCS_AND_CODE}。
 
 本文件及启动Prompt须补齐适用用户级规则、工作区/目标目录AGENTS或真实名称、技能、工程规范、任务编号规范、任务登记及Git规范的实际路径和读取顺序。逐项标记已实际读取／尚待读取／未核实及原因；接续重新读取现行原文件，不倒记初始化完成。个人路径与实际会话资料只放Git忽略的本地目录，工程要求和事实归共享工程文档。
+
+模型字段只记录建议、负责人确认的实际使用、确认依据及未核实项。目标模型不能沿用来源Session的“实际”状态；Provider、API Key、CC Switch路径和个人路由操作留在用户级或Git忽略本地配置。
 
 | 顺序 | 真实路径 | 职责及适用范围 | 实际读取状态 | 授权或冲突结论 |
 |---|---|---|---|---|
@@ -56,6 +60,7 @@ HEAD：{HEAD}
 
 ```text
 最终目标：{GOAL}
+任务登记/ RoadMap位置：{TASK_REGISTER_STATE} / {ROADMAP_POSITION}
 当前阶段：{CURRENT_STAGE}
 阶段状态：Draft / Approved / Implementing / Blocked / Completed
 当前审核门禁：{REVIEW_GATE}
@@ -134,6 +139,7 @@ HEAD：{HEAD}
 
 项目根目录：{PROJECT_ROOT}
 当前Session：Session {TO_NO} / {TO_SESSION_NAME}
+模型建议/实际：{TO_RECOMMENDED_MODEL} / {TO_ACTUAL_OR_PENDING}
 
 首先完整阅读：
 {GLOBAL_INIT}
@@ -147,6 +153,8 @@ HEAD：{HEAD}
 {APPLICABLE_SKILLS_AND_ENGINEERING_TASK_GIT_RULES}
 
 以上占位符须在本地使用时展开为真实路径和顺序，并实际核对读取状态。规则输入与运行进程、活动存档、采集帧及样本分别记账。
+
+当前建议使用 `{TO_RECOMMENDED_MODEL}`。启动后核对负责人选择、实际模型和路由证据；无法可靠识别时标记未核实，不把UI标签或模型自述当作已确认路由。
 
 不要依赖旧聊天记录。首先只读执行：
 git status -sb
@@ -177,6 +185,7 @@ git remote -v
 - [ ] 开始 Prompt 可脱离旧聊天独立使用；
 - [ ] 完整启动Prompt位于同一个三反引号代码块内，开始/结束围栏成对，复制内容完整且不含块外必需指令；
 - [ ] 任务 Session Init 的 Session 名称登记表已同步。
+- [ ] 来源/目标模型的建议、实际、确认依据及未核实项已分别记录；
 - [ ] 项目唯一Session README按线性编号排列，前后会话及预留状态准确，未因任务变化重编号；
 - [ ] 初始化输入的实际路径、顺序、读取状态、授权与冲突结论在正文及Prompt中齐全；
 - [ ] 文档维护矩阵逐项给出已更新／审查后无需修改／待更新及依据；结构检查未冒充语义审查；
