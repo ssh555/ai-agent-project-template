@@ -4,6 +4,8 @@
 
 ## 使用顺序
 
+先核对 [AGENTS 入口](AGENTS.md)。技能模板可按链接直接阅读。目标项目支持自动发现时，可将审核过的目录放到 .agents/skills 下并更新入口。若该目录被忽略，保留仓库内可追踪的规则来源，避免把个人目录整体加入版本库。
+
 1. 阅读[项目级初始化规范](CODEX_AGENT_INIT.md)及[工程文档地图](docs/README.md)，结合目标项目的真实规则调整，保留审核状态。
 2. 从[RoadMap模板](docs/RoadMap_TEMPLATE.md)维护路线、优先级、有效需求和阶段门禁，并从[任务登记模板](docs/技术文档/任务登记_TEMPLATE.md)建立当前及归档任务台账。
 3. 使用[任务管理Session模板](Session%20Init/TASK_MANAGEMENT_SESSION_TEMPLATE.md)接收事项、判断归属、避免重复登记并准备执行材料。

@@ -114,6 +114,8 @@ HEAD：{HEAD}
 
 ## 8. 下一精确步骤
 
+唯一有效续接点 {NEXT_ACTION_AND_STOP_CONDITION}。旧顺位仅供追溯。模型或强度变化时注明建议理由、用户决定或待决定、路由证据或未核验。续接先只读核实差异与验收版本，再执行获准步骤。
+
 1. {NEXT_STEP_1}
 2. {NEXT_STEP_2}
 3. 到达 `{NEXT_REVIEW_GATE}` 后停止并等待负责人审核。
